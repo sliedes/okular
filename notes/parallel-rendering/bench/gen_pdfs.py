@@ -1,4 +1,4 @@
-"""Generates images.pdf, vector.pdf and mixed.pdf in the current directory.
+"""Generates images.pdf, vector.pdf, mixed.pdf and text.pdf in the current directory.
 Needs reportlab, numpy, pillow. Do not commit the output (tens of MB)."""
 import random
 import numpy as np
@@ -51,5 +51,14 @@ for p in range(24):
     c.highlightAnnotation("highlight", Rect=(40, 300, 300, 330))
     c.acroForm.textfield(name="t%d" % p, x=60, y=60, width=200, height=24, value="field %d" % p)
     c.acroForm.checkbox(name="c%d" % p, x=300, y=60, checked=bool(p % 2))
+    c.showPage()
+c.save()
+
+random.seed(2)
+c = canvas.Canvas("text.pdf", pageCompression=1)
+for p in range(24):
+    for l in range(95):
+        c.setFont(FONTS[(l // 19) % 5], 7.5)
+        c.drawString(30, 815 - l * 8.3, "".join(random.choice("etaoinshrdlucmfw    ") for _ in range(140)))
     c.showPage()
 c.save()
