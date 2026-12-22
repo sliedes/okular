@@ -1,0 +1,28 @@
+diff --git a/poppler/Catalog.cc b/poppler/Catalog.cc
+index 049958b..99c11d0 100644
+--- a/poppler/Catalog.cc
++++ b/poppler/Catalog.cc
+@@ -1325,10 +1325,10 @@ GfxLCMSProfilePtr Catalog::getDisplayProfile()
+ 
+ std::shared_ptr<GfxXYZ2DisplayTransforms> Catalog::getXYZ2DisplayTransforms()
+ {
++    catalogLocker();
+     if (!XYZ2DisplayTransforms) {
+ 
+         GfxLCMSProfilePtr profile = getDisplayProfile();
+-        catalogLocker();
+ 
+         XYZ2DisplayTransforms = std::make_shared<GfxXYZ2DisplayTransforms>(profile);
+     }
+diff --git a/poppler/XRef.cc b/poppler/XRef.cc
+index 682ed4c..6b05c95 100644
+--- a/poppler/XRef.cc
++++ b/poppler/XRef.cc
+@@ -372,6 +372,7 @@ XRef::~XRef()
+ 
+ std::unique_ptr<XRef> XRef::copy() const
+ {
++    xrefLocker();
+     auto xref = std::make_unique<XRef>();
+     xref->strOwner = str->copy();
+     xref->str = xref->strOwner.get();
